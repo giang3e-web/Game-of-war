@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binh Pháp AI · Bày binh bố trận</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Binh Pháp AI</h1>
+  <p>Đánh giá thế trận, đề xuất trận đồ và mưu kế theo trọng số, rút từ Tôn Tử và nghệ thuật quân sự Việt Nam.</p>
+</header>
+<main>
+  <section class="panel" id="input-panel">
+    <div class="row">
+      <label for="preset">Thế trận mẫu</label>
+      <select id="preset"><option value="">— Tự nhập —</option></select>
+    </div>
+    <p id="preset-note" class="muted"></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="own">Quân ta</button>
+      <button class="tab" data-tab="enemy">Quân địch</button>
+      <button class="tab" data-tab="field">Chiến trường</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="tabpane active" id="tab-own"></div>
+      <div class="tabpane" id="tab-enemy"></div>
+      <div class="tabpane" id="tab-field"></div>
+    </form>
+    <div class="actions">
+      <button id="btn-assess" class="primary">Đánh giá thế trận</button>
+      <button id="btn-sim">Mô phỏng</button>
+    </div>
+  </section>
+
+  <section class="panel" id="result-panel">
+    <div id="empty" class="muted">Chọn một thế trận mẫu hoặc nhập số liệu, rồi bấm “Đánh giá thế trận”.</div>
+    <div id="results" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Miếu toán</h2>
+          <div class="gauge"><div id="win-bar"></div></div>
+          <p class="big" id="win-text"></p>
+          <div id="temple"></div>
+        </div>
+        <div class="card">
+          <h2>Thế chiến lược</h2>
+          <p class="big" id="posture"></p>
+          <ul id="stance"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Sơ đồ trận</h2>
+        <div class="row">
+          <label for="map-form">Trận đồ của ta</label>
+          <select id="map-form"></select>
+        </div>
+        <svg id="map" viewBox="0 0 800 420" role="img" aria-label="Sơ đồ bày binh bố trận"></svg>
+        <p class="muted legend"><span class="sw own"></span> Quân ta <span class="sw enemy"></span> Quân địch
+          <span class="sw hidden-unit"></span> Quân mai phục, kỳ binh</p>
+        <details class="muted"><summary>Cách đọc sơ đồ</summary>
+          <ul>
+            <li>Quân ta đứng bên trái, mặt hướng sang phải; quân địch đứng bên phải. Mũi tên vàng là hướng tiến của ta.</li>
+            <li>Mỗi ô vuông là một khối quân. Ô càng to thì bên đó càng đông so với tổng quân hai bên.</li>
+            <li>Ô viền đứt là quân giấu kín: mai phục, kỳ binh đánh tập hậu, hoặc lực lượng đan xen trong vùng địch.</li>
+            <li>Dải xanh là sông (dải rộng hơn khi có thủy triều), vạch chéo trên sông là cọc. Vòng tròn xanh lá là rừng hoặc đầm, tam giác xám là núi.</li>
+            <li>Với Bối thủy trận, sông nằm ngay sau lưng quân ta; với các trận khác, sông nằm giữa hai bên.</li>
+            <li>Sơ đồ chỉ minh họa hình dạng đội hình, không phải tỉ lệ thật của chiến trường.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Trận đồ đề xuất</h2><div id="formations"></div></div>
+        <div class="card"><h2>Mưu kế đề xuất</h2><div id="stratagems"></div></div>
+      </div>
+      <div class="card" id="sim-card" hidden>
+        <h2>Mô phỏng Monte Carlo</h2>
+        <p class="muted" id="sim-note"></p>
+        <div id="sim"></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="guide-panel">
+    <h2>Hướng dẫn trận đồ</h2>
+    <p class="muted">Mỗi trận đồ: khi nào dùng, mạnh, yếu, cách khắc chế và những yếu tố AI chấm điểm cao hoặc thấp.</p>
+    <div id="guide"></div>
+  </section>
+</main>
+<footer class="muted">Số liệu thế trận mẫu chỉ mang tính minh họa. Đây là công cụ học tập và trò chơi chiến thuật.</footer>
+<script src="app.js"></script>
+</body>
+</html>

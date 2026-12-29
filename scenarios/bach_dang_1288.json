@@ -1,0 +1,56 @@
+{
+  "title": "Bạch Đằng 1288: Đại Việt đón đánh thủy quân Nguyên",
+  "note": "Số liệu chỉ mang tính minh họa, đã đơn giản hóa để thử thuật toán.",
+  "historical": {
+    "formation": "mai_phuc",
+    "stratagem": "coc_bach_dang"
+  },
+  "situation": {
+    "own": {
+      "name": "Quân Đại Việt",
+      "troops": 30000,
+      "training": 0.7,
+      "morale": 0.85,
+      "discipline": 0.75,
+      "general": 0.95,
+      "unity": 0.9,
+      "supply": 0.7,
+      "intel": 0.85,
+      "cavalry": 0.05,
+      "archers": 0.3,
+      "navy": 0.4,
+      "terrain_familiarity": 0.95,
+      "rewards_fair": 0.8
+    },
+    "enemy": {
+      "name": "Thủy quân Nguyên",
+      "troops": 60000,
+      "training": 0.7,
+      "morale": 0.6,
+      "discipline": 0.6,
+      "general": 0.6,
+      "unity": 0.5,
+      "supply": 0.35,
+      "intel": 0.4,
+      "cavalry": 0.1,
+      "archers": 0.3,
+      "navy": 0.7,
+      "terrain_familiarity": 0.2,
+      "rewards_fair": 0.5,
+      "formation": "truong_xa",
+      "far_from_base": true,
+      "arrogant": true
+    },
+    "battlefield": {
+      "terrain": "ai",
+      "ground": "tan",
+      "weather": "quang",
+      "river": true,
+      "tidal": true,
+      "forest": true
+    },
+    "defending_homeland": true,
+    "popular_support": 0.9,
+    "enemy_unaccustomed_climate": true
+  }
+}

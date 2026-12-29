@@ -1,0 +1,16 @@
+{
+  "title": "Cannae 216 TCN: Hannibal bao vây quân La Mã",
+  "note": "Theo 100 Nhà Quân Sự: khoảng 4 vạn quân Carthage đối đầu hơn 8 vạn quân La Mã. Các chỉ số khác là ước lượng.",
+  "historical": {"formation": "hac_duc", "stratagem": null},
+  "situation": {
+    "own": {"name": "Quân Carthage", "troops": 40000, "training": 0.85, "morale": 0.8,
+            "discipline": 0.85, "general": 0.98, "unity": 0.6, "supply": 0.5, "intel": 0.7,
+            "cavalry": 0.25, "archers": 0.15, "terrain_familiarity": 0.5, "rewards_fair": 0.7},
+    "enemy": {"name": "Quân La Mã", "troops": 80000, "training": 0.55, "morale": 0.7,
+              "discipline": 0.7, "general": 0.4, "unity": 0.7, "supply": 0.6, "intel": 0.4,
+              "cavalry": 0.08, "archers": 0.1, "terrain_familiarity": 0.5, "rewards_fair": 0.6,
+              "formation": "phuong_tran", "arrogant": true, "wants_quick_victory": true},
+    "battlefield": {"terrain": "thong", "ground": "trong", "weather": "nong"},
+    "defending_homeland": false, "popular_support": 0.3
+  }
+}

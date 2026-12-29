@@ -1,0 +1,16 @@
+{
+  "title": "Tỉnh Hình 204 TCN: Hàn Tín bày trận dựa lưng vào sông",
+  "note": "Số liệu chỉ mang tính minh họa.",
+  "historical": {"formation": "boi_thuy", "stratagem": "tu_dia"},
+  "situation": {
+    "own": {"name": "Quân Hán (Hàn Tín)", "troops": 30000, "training": 0.4, "morale": 0.35,
+            "discipline": 0.6, "general": 0.98, "unity": 0.6, "supply": 0.4, "intel": 0.8,
+            "cavalry": 0.1, "archers": 0.2, "terrain_familiarity": 0.4, "rewards_fair": 0.8},
+    "enemy": {"name": "Quân Triệu", "troops": 100000, "training": 0.6, "morale": 0.7,
+              "discipline": 0.55, "general": 0.45, "unity": 0.6, "supply": 0.7, "intel": 0.4,
+              "cavalry": 0.15, "archers": 0.25, "terrain_familiarity": 0.8, "rewards_fair": 0.5,
+              "formation": "phuong_tran", "arrogant": true, "base_undefended": true},
+    "battlefield": {"terrain": "hiem", "ground": "tu", "weather": "quang", "river": true, "mountains": true},
+    "defending_homeland": false, "popular_support": 0.4
+  }
+}
