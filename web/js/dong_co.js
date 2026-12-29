@@ -139,19 +139,19 @@
     var ratio = forceRatio(s);
     var rule = D.muuCong.filter(function (r) { return ratio >= r.min_ratio; })[0];
     var terrain = D.diaHinh[s.battlefield.terrain], ground = D.cuuDia[s.battlefield.ground];
-    var notes = [], posture;
-    if (ground.stance === 'quyet_chien') { posture = 'quyet_chien'; notes.push('Đất chết: không còn đường lui, phải quyết chiến.'); }
-    else if (ground.stance === 'muu') { posture = 'muu'; notes.push('Đất vây: dùng mưu, chặn chỗ hở, tìm đường ra.'); }
+    var notes = [], posture; // ghi chú là khóa, giao diện dịch ra chữ (note.<khóa>)
+    if (ground.stance === 'quyet_chien') { posture = 'quyet_chien'; notes.push('quyet_chien'); }
+    else if (ground.stance === 'muu') { posture = 'muu'; notes.push('muu'); }
     else if (['vay', 'danh', 'chia'].indexOf(rule.stance) >= 0) posture = 'tan_cong';
     else if (rule.stance === 'giao_chien') posture = temple.win_probability >= 0.55 ? 'tan_cong' : 'phong_ngu';
     else if (rule.stance === 'giu') posture = 'phong_ngu';
     else posture = 'tranh';
     if ((posture === 'phong_ngu' || posture === 'tranh') && temple.win_probability >= 0.6) {
-      notes.push('Tuy ít quân nhưng hơn về lòng người, tướng, địa lợi: có thể lấy ít địch nhiều bằng cách đánh hợp lý.');
+      notes.push('few_but_better');
       if (posture === 'tranh') posture = 'phong_ngu';
     }
     if (posture === 'tan_cong' && temple.win_probability < 0.4) {
-      notes.push('Đông quân nhưng thua kém nhiều mặt khác: cẩn thận, đông chưa chắc đã thắng.');
+      notes.push('many_but_worse');
       posture = 'phong_ngu';
     }
     return { ratio: ratio, rule: rule, terrain_advice: terrain, ground_advice: ground, posture: posture, notes: notes };
@@ -211,7 +211,7 @@
   function topReasons(rec, n, positive) {
     return rec.contributions.filter(function (c) {
       return c[0] !== 'bias' && (c[1] > 0) === positive && Math.abs(c[1]) > 1e-9;
-    }).slice(0, n || 3).map(function (c) { return { label: D.featureLabels[c[0]] || c[0], value: c[1] }; });
+    }).slice(0, n || 3).map(function (c) { return { key: c[0], label: D.featureLabels[c[0]] || c[0], value: c[1] }; });
   }
 
   function reach(side) { return Math.min(1, 0.3 + 2 * side.cavalry); }

@@ -325,7 +325,7 @@
       var before = state.enemy.formation;
       aiChooseFormation(state, true);
       if (before !== state.enemy.formation)
-        logMsg(state, 'Gián điệp địch dò được trận của ta, địch đổi sang ' + D.formations[state.enemy.formation].name + '.');
+        logMsg(state, 'spy_switch', { form: state.enemy.formation }, 'bad');
     }
     var s = state.situation;
     state.own.posture = BP.strategicStance(s).posture;
@@ -336,11 +336,10 @@
     state.enemy.mult = BP.formationMultiplier(state.enemy.formation, s.enemy, s.own, s, false, state.own.formation);
     state.own.supply = 1 + 0.15 * (s.own.supply - s.enemy.supply);
     state.enemy.supply = 1 + 0.15 * (s.enemy.supply - s.own.supply);
-    logMsg(state, 'Ta bày ' + D.formations[state.own.formation].name + ' (hệ số ' + state.own.mult.toFixed(2) +
-      '), địch bày ' + D.formations[state.enemy.formation].name + ' (hệ số ' + state.enemy.mult.toFixed(2) + ').');
+    logMsg(state, 'deploy', { own: state.own.formation, om: state.own.mult, enemy: state.enemy.formation, em: state.enemy.mult });
     if (s.battlefield.ground === 'tu' && D.formations[state.own.formation].traits.desperation) {
       sideUnits(state, 'own').forEach(function (u) { u.morale = Math.min(1, u.morale + 0.3); });
-      logMsg(state, 'Quân ta ở đất chết, sau lưng là sông, ai cũng liều chết: sĩ khí dâng cao.');
+      logMsg(state, 'desperate', {}, 'good');
     }
     applyStratagem(state, 'own', state.own.stratagem, s);
     applyStratagem(state, 'enemy', state.enemy.stratagem, state.enemyView);
@@ -352,13 +351,12 @@
   function applyStratagem(state, side, sid, view) {
     if (!sid) return;
     var st = D.stratagems[sid], other = side === 'own' ? 'enemy' : 'own';
-    var who = side === 'own' ? 'Ta' : 'Địch';
     var p = BP.stratagemChance(view, sid);
     var ok = p > 0 && state.rand() < p;
     state[side].stratagemResult = ok;
     if (!ok) {
       sideUnits(state, side).forEach(function (u) { u.morale = Math.max(0, u.morale - 0.05); });
-      logMsg(state, who + ' dùng mưu "' + st.name + '" nhưng không thành (cơ hội ' + Math.round(p * 100) + '%).', side === 'own' ? 'bad' : 'good');
+      logMsg(state, 'strat_fail_' + side, { strat: sid, p: p }, side === 'own' ? 'bad' : 'good');
       return;
     }
     var e = st.effects;
@@ -369,16 +367,11 @@
     sideUnits(state, side).forEach(function (u) { u.morale = Math.min(1, u.morale + (e.own_morale || 0)); });
     state[side].power = e.own_power || 1;
     state[side].attrition = e.enemy_attrition || 0;
-    var parts = [];
-    if (e.enemy_loss) parts.push('đối phương mất ' + Math.round(e.enemy_loss * 100) + '% quân');
-    if (e.enemy_morale) parts.push('sĩ khí đối phương giảm ' + Math.round(e.enemy_morale * 100));
-    if (e.own_morale) parts.push('sĩ khí tăng ' + Math.round(e.own_morale * 100));
-    if (e.own_power && e.own_power !== 1) parts.push('sức đánh ×' + e.own_power);
-    if (e.enemy_attrition) parts.push('đối phương hao sĩ khí mỗi lượt');
-    logMsg(state, who + ' dùng mưu "' + st.name + '" thành công: ' + parts.join(', ') + '.', side === 'own' ? 'good' : 'bad');
+    logMsg(state, 'strat_ok_' + side, { strat: sid }, side === 'own' ? 'good' : 'bad');
   }
 
-  function logMsg(state, text, tone) { state.log.push({ round: state.round, text: text, tone: tone || '' }); }
+  // Chiến báo lưu dạng khóa + tham số; giao diện dịch ra chữ theo ngôn ngữ đang chọn.
+  function logMsg(state, k, p, tone) { state.log.push({ round: state.round, k: k, p: p || {}, tone: tone || '' }); }
   function sideUnits(state, side) { return state.units.filter(function (u) { return u.alive && u.side === side; }); }
   function resetActions(state, side) { sideUnits(state, side).forEach(function (u) { u.moved = false; u.acted = false; }); }
   function visibleTo(u, side) { return u.side === side || !u.hidden; }
@@ -452,7 +445,7 @@
     captureCamp(state, u);
     if (ambushed) {
       ambushed.hidden = false;
-      logMsg(state, (u.side === 'own' ? 'Quân ta' : 'Quân địch') + ' đụng phải phục binh, phải dừng lại!', u.side === 'own' ? 'bad' : 'good');
+      logMsg(state, 'ambushed_' + u.side, {}, u.side === 'own' ? 'bad' : 'good');
     }
     return { ok: true, steps: steps, revealed: revealed, ambushed: !!ambushed };
   }
@@ -466,9 +459,7 @@
     var hit = force.base_undefended ? 0.35 : 0.2;
     sideUnits(state, other).forEach(function (o) { o.morale = Math.max(0, o.morale - hit); });
     sideUnits(state, u.side).forEach(function (o) { o.morale = Math.min(1, o.morale + 0.1); });
-    logMsg(state, (u.side === 'own' ? 'Quân ta chiếm được doanh trại địch' : 'Quân địch chiếm mất doanh trại của ta') +
-      ', cờ trại đổi chủ, ' + (u.side === 'own' ? 'quân địch' : 'quân ta') + ' hoảng loạn (sĩ khí −' + Math.round(hit * 100) + ').',
-      u.side === 'own' ? 'good' : 'bad');
+    logMsg(state, 'camp_' + u.side, { n: Math.round(hit * 100) }, u.side === 'own' ? 'good' : 'bad');
     sideUnits(state, other).forEach(function (o) { checkRout(state, o); });
     checkEnd(state);
     return true;
@@ -479,7 +470,7 @@
     state.units.forEach(function (e) {
       if (e.alive && e.side !== u.side && e.hidden && dist(e, u) <= 1) { e.hidden = false; found.push(e); }
     });
-    if (found.length) logMsg(state, (u.side === 'own' ? 'Ta' : 'Địch') + ' phát hiện ' + found.length + ' đạo phục binh.', u.side === 'own' ? 'good' : 'bad');
+    if (found.length) logMsg(state, 'reveal_' + u.side, { n: found.length }, u.side === 'own' ? 'good' : 'bad');
     return found;
   }
 
@@ -521,22 +512,22 @@
     var qd = BP.quality(fd) * B.mult * B.supply;
     var mods = [];
     var m = ta.atk;
-    if (att.type === 'ky' && def.type === 'cung' && !ranged) { m *= 1.4; mods.push('kỵ binh xông vào cung nỏ'); }
-    if (att.type === 'ky' && tileA.cavAtk) { m *= tileA.cavAtk; mods.push('kỵ binh khó xông trên ' + tileA.name.toLowerCase()); }
-    if (att.type === 'ky' && def.type === 'bo' && B.formation === 'phuong_tran') { m *= 0.7; mods.push('hàng giáo phương trận chặn kỵ'); }
+    if (att.type === 'ky' && def.type === 'cung' && !ranged) { m *= 1.4; mods.push(['cav_archer']); }
+    if (att.type === 'ky' && tileA.cavAtk) { m *= tileA.cavAtk; mods.push(['cav_terrain', { tile: state.map[ay][ax] }]); }
+    if (att.type === 'ky' && def.type === 'bo' && B.formation === 'phuong_tran') { m *= 0.7; mods.push(['pike']); }
     if (!ranged) m *= tileA.atk;
-    else if (tileA === TILES.doi) { m *= 1.15; mods.push('bắn từ trên đồi'); }
+    else if (tileA === TILES.doi) { m *= 1.15; mods.push(['hill']); }
     if (ranged && tileD.cover) m *= 0.7;
     if (!ranged) {
       var flank = 0;
       state.units.forEach(function (o) {
         if (o.alive && o !== att && o.side === att.side && Math.abs(o.x - def.x) + Math.abs(o.y - def.y) === 1) flank++;
       });
-      if (flank) { m *= 1 + 0.12 * flank * (1 + trA.envelop); mods.push('đánh kẹp ' + (flank + 1) + ' mặt'); }
-      if (facingRear({ x: ax, y: ay }, def) && trD.all_round < 0.7) { m *= 1.25; mods.push('đánh vào sau lưng'); }
-      if ((att.steps || 0) >= 2 && trA.breakthrough > 0 && (att.type === 'bo' || att.type === 'ky')) { m *= 1 + 0.3 * trA.breakthrough; mods.push('thế xung phong'); }
+      if (flank) { m *= 1 + 0.12 * flank * (1 + trA.envelop); mods.push(['flank', { n: flank + 1 }]); }
+      if (facingRear({ x: ax, y: ay }, def) && trD.all_round < 0.7) { m *= 1.25; mods.push(['rear']); }
+      if ((att.steps || 0) >= 2 && trA.breakthrough > 0 && (att.type === 'bo' || att.type === 'ky')) { m *= 1 + 0.3 * trA.breakthrough; mods.push(['charge']); }
     }
-    if (att.ambushReady) { m *= 1 + 0.5 * trA.ambush; mods.push('phục binh đổ ra'); }
+    if (att.ambushReady) { m *= 1 + 0.5 * trA.ambush; mods.push(['ambush']); }
     var aura = state.units.some(function (o) { return o.alive && o.side === att.side && o.type === 'tuong' && o !== att && dist(o, { x: ax, y: ay }) <= 2; });
     if (aura) m *= 1.1;
     var defm = tileD.def * td.def * (qd / Math.max(0.5, BP.quality(fd)));
@@ -564,10 +555,8 @@
     att.morale = Math.max(0, Math.min(1, att.morale + 0.02 - 0.9 * counter / att.hp0));
     var wasAmbush = att.ambushReady;
     att.ambushReady = false; att.hidden = false; att.acted = true; att.moved = true;
-    var who = att.side === 'own' ? 'Ta' : 'Địch';
-    logMsg(state, who + ': ' + UNIT_TYPES[att.type].name + ' ' + (est.ranged ? 'bắn' : 'đánh') + ' ' +
-      UNIT_TYPES[def.type].name.toLowerCase() + ', diệt ' + fmt(dmg) + (counter > 0 ? ', mất ' + fmt(counter) : '') +
-      (est.mods.length ? ' (' + est.mods.join(', ') + ')' : '') + '.', att.side === 'own' ? 'good' : 'bad');
+    logMsg(state, (est.ranged ? 'shoot_' : 'melee_') + att.side, { att: att.type, def: def.type, dmg: dmg, counter: counter, mods: est.mods },
+      att.side === 'own' ? 'good' : 'bad');
     var routed = [];
     [def, att].forEach(function (u) { if (checkRout(state, u)) routed.push(u); });
     checkEnd(state);
@@ -578,14 +567,13 @@
     if (!u.alive) return false;
     if (u.hp < 0.3 * u.hp0 || u.morale < 0.15) {
       u.alive = false;
-      var side = u.side === 'own' ? 'ta' : 'địch';
-      logMsg(state, 'Một đạo ' + UNIT_TYPES[u.type].name.toLowerCase() + ' quân ' + side + ' tan vỡ.', u.side === 'own' ? 'bad' : 'good');
+      logMsg(state, 'rout_' + u.side, { unit: u.type }, u.side === 'own' ? 'bad' : 'good');
       sideUnits(state, u.side).forEach(function (o) {
         var near = dist(o, u) <= 1 ? 0.05 : 0;
         if (u.type === 'tuong') near = 0.25;
         o.morale = Math.max(0, o.morale - near);
       });
-      if (u.type === 'tuong') logMsg(state, 'Tướng quân ' + side + ' phải lui, toàn quân dao động!', u.side === 'own' ? 'bad' : 'good');
+      if (u.type === 'tuong') logMsg(state, 'general_' + u.side, {}, u.side === 'own' ? 'bad' : 'good');
       return true;
     }
     return false;
@@ -616,7 +604,7 @@
         var so = sideSummary(state, 'own'), se = sideSummary(state, 'enemy');
         state.winner = so.troops / so.troops0 > se.troops / se.troops0 ? 'own' : 'enemy';
       } else state.winner = be ? 'own' : 'enemy';
-      state.reason = state.winner === 'own' ? 'Quân địch tan vỡ.' : 'Quân ta tan vỡ.';
+      state.reason = state.winner === 'own' ? 'enemy_broken' : 'own_broken';
       return true;
     }
     return false;
@@ -648,10 +636,10 @@
     state.over = true;
     var so = sideSummary(state, 'own'), se = sideSummary(state, 'enemy');
     var a = so.troops / so.troops0 * (0.5 + so.morale), b = se.troops / se.troops0 * (0.5 + se.morale);
-    if (state.invader === 'enemy') { state.winner = 'own'; state.reason = 'Hết ' + MAX_ROUNDS + ' lượt, địch không phá được trận của ta: ta giữ được đất.'; return; }
-    if (state.invader === 'own') { state.winner = 'enemy'; state.reason = 'Hết ' + MAX_ROUNDS + ' lượt, ta không phá được quân địch giữ đất.'; return; }
+    if (state.invader === 'enemy') { state.winner = 'own'; state.reason = 'held'; return; }
+    if (state.invader === 'own') { state.winner = 'enemy'; state.reason = 'not_broken'; return; }
     state.winner = a > b * 1.05 ? 'own' : (b > a * 1.05 ? 'enemy' : 'draw');
-    state.reason = 'Hết ' + MAX_ROUNDS + ' lượt, so quân còn lại và sĩ khí.';
+    state.reason = 'compare';
   }
 
   // ------------------------------------------------------------- AI điều quân
@@ -782,7 +770,7 @@
     var so = sideSummary(state, 'own');
     var n = 1;
     if (so.troops >= 0.6 * so.troops0) n++;
-    if (state.round <= 12 && state.reason.indexOf('tan vỡ') >= 0) n++;
+    if (state.round <= 12 && state.reason === 'enemy_broken') n++;
     return n;
   }
 

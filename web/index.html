@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,10 +9,12 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="link-btn brand" data-go="home" aria-label="Về màn hình chính">Trận Đồ</button>
+    <button class="link-btn brand" data-go="home" data-i18n="ui.app_title" data-i18n-aria="ui.home_aria">Trận Đồ</button>
     <nav>
-      <button class="link-btn" data-help="cach_choi">Cách chơi</button>
-      <button class="link-btn" data-help="tran_do">Trận đồ</button>
+      <button class="link-btn" data-help="cach_choi" data-i18n="ui.nav_howto">Cách chơi</button>
+      <button class="link-btn" data-help="tran_do" data-i18n="ui.nav_formations">Trận đồ</button>
+      <label class="lang-pick"><span class="sr-only" data-i18n="ui.lang_label">Ngôn ngữ</span>
+        <select id="lang-select" data-i18n-aria="ui.lang_label"></select></label>
     </nav>
   </header>
 
@@ -20,19 +22,19 @@
     <!-- Màn hình chính -->
     <section id="home" class="screen active">
       <div class="hero">
-        <h1>Trận Đồ</h1>
-        <p class="lead">Chọn thế đất, bày trận, dùng mưu, rồi đấu trí với một vị tướng AI biết đọc binh pháp.
-          Mọi lựa chọn của AI đến từ cùng một bộ chấm điểm theo trọng số mà quân sư dùng để khuyên bạn.</p>
+        <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+        <h1 data-i18n="ui.app_title">Trận Đồ</h1>
+        <p class="lead" data-i18n="ui.home_lead"></p>
         <div class="menu">
-          <button class="btn primary" data-go="levels">Chơi chiến dịch</button>
-          <button class="btn" data-go="custom">Trận tự chọn</button>
-          <button class="btn" data-help="cach_choi">Hướng dẫn chơi</button>
+          <button class="btn primary" data-go="levels" data-i18n="ui.home_campaign">Chơi chiến dịch</button>
+          <button class="btn" data-go="custom" data-i18n="ui.home_custom">Trận tự chọn</button>
+          <button class="btn" data-help="cach_choi" data-i18n="ui.home_guide">Hướng dẫn chơi</button>
         </div>
-        <label class="difficulty">Độ khó của tướng địch
+        <label class="difficulty"><span data-i18n="ui.difficulty_label">Độ khó của tướng địch</span>
           <select id="difficulty">
-            <option value="de">Dễ: địch đôi khi chọn trận chưa hay</option>
-            <option value="thuong" selected>Thường: địch chọn trận tốt nhất nó biết</option>
-            <option value="kho">Khó: gián điệp địch luôn dò được trận của bạn</option>
+            <option value="de" data-i18n="ui.diff_de"></option>
+            <option value="thuong" selected data-i18n="ui.diff_thuong"></option>
+            <option value="kho" data-i18n="ui.diff_kho"></option>
           </select>
         </label>
       </div>
@@ -40,17 +42,17 @@
 
     <!-- Chọn màn -->
     <section id="levels" class="screen">
-      <h2>Chiến dịch</h2>
-      <p class="muted">Mỗi màn là một thế trận. Số liệu chỉ mang tính minh họa.</p>
+      <h2 data-i18n="ui.levels_title">Chiến dịch</h2>
+      <p class="muted" data-i18n="ui.levels_note"></p>
       <div id="level-list" class="cards"></div>
     </section>
 
     <!-- Trận tự chọn -->
     <section id="custom" class="screen">
-      <h2>Trận tự chọn</h2>
-      <p class="muted">Đặt địa hình, thời tiết và hai đạo quân, rồi xem quân sư và tướng địch tính toán ra sao.</p>
+      <h2 data-i18n="ui.custom_title">Trận tự chọn</h2>
+      <p class="muted" data-i18n="ui.custom_note"></p>
       <form id="custom-form" class="custom-form"></form>
-      <div class="row-btns"><button class="btn primary" id="custom-start">Vào bày trận</button></div>
+      <div class="row-btns"><button class="btn primary" id="custom-start" data-i18n="ui.custom_start">Vào bày trận</button></div>
     </section>
 
     <!-- Bày trận -->
@@ -60,20 +62,21 @@
           <h2 id="setup-title"></h2>
           <p id="setup-brief" class="brief"></p>
           <div class="board-wrap"><div id="setup-board" class="board"></div></div>
-          <p class="hint" id="setup-hint">Chạm một đạo quân của ta rồi chạm ô khác trong vùng sáng để đổi chỗ.</p>
+          <div class="legend" id="setup-legend"></div>
+          <p class="hint" data-i18n="ui.setup_hint"></p>
         </div>
         <div class="side-col">
           <div class="tabs" role="tablist">
-            <button class="tab active" data-tab="t-mieu">1. Miếu toán</button>
-            <button class="tab" data-tab="t-tran">2. Trận đồ</button>
-            <button class="tab" data-tab="t-muu">3. Mưu kế</button>
+            <button class="tab active" data-tab="t-mieu" data-i18n="ui.tab_mieu">1. Miếu toán</button>
+            <button class="tab" data-tab="t-tran" data-i18n="ui.tab_tran">2. Trận đồ</button>
+            <button class="tab" data-tab="t-muu" data-i18n="ui.tab_muu">3. Mưu kế</button>
           </div>
           <div id="t-mieu" class="tab-body active"></div>
           <div id="t-tran" class="tab-body"></div>
           <div id="t-muu" class="tab-body"></div>
           <div class="row-btns sticky">
-            <button class="btn" data-go="levels">Quay lại</button>
-            <button class="btn primary" id="go-battle">Xuất quân</button>
+            <button class="btn" data-go="levels" data-i18n="ui.btn_back">Quay lại</button>
+            <button class="btn primary" id="go-battle" data-i18n="ui.btn_go">Xuất quân</button>
           </div>
         </div>
       </div>
@@ -85,21 +88,22 @@
         <div class="board-col">
           <div class="hud">
             <div class="hud-round"><span id="hud-round"></span><span id="hud-turn"></span></div>
-            <div class="hud-side own"><b>Ta</b><div class="bar"><i id="hud-own-troops"></i></div><div class="bar morale"><i id="hud-own-morale"></i></div><small id="hud-own-text"></small></div>
-            <div class="hud-side enemy"><b>Địch</b><div class="bar"><i id="hud-enemy-troops"></i></div><div class="bar morale"><i id="hud-enemy-morale"></i></div><small id="hud-enemy-text"></small></div>
+            <div class="hud-side own"><b data-i18n="ui.side_own">Ta</b><div class="bar"><i id="hud-own-troops"></i></div><div class="bar morale"><i id="hud-own-morale"></i></div><small id="hud-own-text"></small></div>
+            <div class="hud-side enemy"><b data-i18n="ui.side_enemy">Địch</b><div class="bar"><i id="hud-enemy-troops"></i></div><div class="bar morale"><i id="hud-enemy-morale"></i></div><small id="hud-enemy-text"></small></div>
           </div>
           <div class="board-wrap"><div id="battle-board" class="board"></div></div>
           <div class="row-btns actions">
-            <button class="btn" id="btn-done-unit">Đạo này đứng yên</button>
-            <button class="btn" id="btn-advisor">Quân sư đánh hộ lượt này</button>
-            <button class="btn primary" id="btn-end-turn">Kết thúc lượt</button>
+            <button class="btn" id="btn-done-unit" data-i18n="ui.btn_unit_done">Đạo này đứng yên</button>
+            <button class="btn" id="btn-advisor" data-i18n="ui.btn_advisor">Quân sư đánh hộ lượt này</button>
+            <button class="btn primary" id="btn-end-turn" data-i18n="ui.btn_end_turn">Kết thúc lượt</button>
           </div>
+          <div class="legend" id="battle-legend"></div>
         </div>
         <div class="side-col">
-          <div id="unit-info" class="panel"><p class="muted">Chạm một đạo quân của ta để xem nước đi.</p></div>
+          <div id="unit-info" class="panel"></div>
           <div id="tutorial-tip" class="panel tip hidden"></div>
           <div class="panel">
-            <h3>Chiến báo</h3>
+            <h3 data-i18n="ui.log_title">Chiến báo</h3>
             <ol id="battle-log" class="log"></ol>
           </div>
         </div>
@@ -113,9 +117,9 @@
       <h2 id="result-title"></h2>
       <div id="result-body"></div>
       <div class="row-btns">
-        <button class="btn" id="result-menu">Về danh sách màn</button>
-        <button class="btn" id="result-retry">Đánh lại</button>
-        <button class="btn primary" id="result-next">Màn tiếp</button>
+        <button class="btn" id="result-menu" data-i18n="ui.btn_result_menu">Về danh sách màn</button>
+        <button class="btn" id="result-retry" data-i18n="ui.btn_retry">Đánh lại</button>
+        <button class="btn primary" id="result-next" data-i18n="ui.btn_next">Màn tiếp</button>
       </div>
     </div>
   </div>
@@ -124,15 +128,15 @@
   <div id="help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal-box wide">
       <div class="help-head">
-        <h2 id="help-title">Hướng dẫn</h2>
-        <button class="link-btn close" id="help-close" aria-label="Đóng">Đóng</button>
+        <h2 id="help-title" data-i18n="ui.help_title">Hướng dẫn</h2>
+        <button class="link-btn close" id="help-close" data-i18n="ui.btn_close">Đóng</button>
       </div>
       <div class="tabs" role="tablist">
-        <button class="tab" data-help-tab="cach_choi">Cách chơi</button>
-        <button class="tab" data-help-tab="quan">Quân và địa hình</button>
-        <button class="tab" data-help-tab="tran_do">Trận đồ</button>
-        <button class="tab" data-help-tab="muu_ke">Mưu kế</button>
-        <button class="tab" data-help-tab="ai">AI tính thế nào</button>
+        <button class="tab" data-help-tab="cach_choi" data-i18n="ui.htab_howto">Cách chơi</button>
+        <button class="tab" data-help-tab="quan" data-i18n="ui.htab_units">Quân và địa hình</button>
+        <button class="tab" data-help-tab="tran_do" data-i18n="ui.htab_formations">Trận đồ</button>
+        <button class="tab" data-help-tab="muu_ke" data-i18n="ui.htab_strats">Mưu kế</button>
+        <button class="tab" data-help-tab="ai" data-i18n="ui.htab_ai">AI tính thế nào</button>
       </div>
       <div id="help-body" class="help-body"></div>
     </div>
@@ -142,6 +146,16 @@
   <script src="js/dong_co.js"></script>
   <script src="js/tro_choi.js"></script>
   <script src="js/man_choi.js"></script>
+  <script src="i18n/vi.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n/zh.js"></script>
+  <script src="i18n/ko.js"></script>
+  <script src="i18n/ja.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/ar.js"></script>
+  <script src="i18n/fr.js"></script>
+  <script src="js/ngon_ngu.js"></script>
+  <script src="js/hinh_ve.js"></script>
   <script src="js/giao_dien.js"></script>
 </body>
 </html>

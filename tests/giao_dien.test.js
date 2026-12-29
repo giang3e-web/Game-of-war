@@ -79,6 +79,32 @@ test('giao diện chơi được từ đầu đến cuối', { skip: !JSDOM && '
   doc.querySelector('[data-help-tab="tran_do"]').click();
   assert.strictEqual(doc.querySelectorAll('#help-body img').length, 13);
   $('#help-close').click();
+  // Đổi ngôn ngữ: không còn khóa chưa dịch lộ ra, tiếng Ả Rập viết từ phải sang trái.
+  win.TranDoApp.startLevel(win.MC.LEVELS[1], 1);
+  $('#go-battle').click();
+  const stL = win.TranDoApp.app.state;
+  for (let k = 0; k < 2 && !stL.over; k++) { if (stL.turn === 'own' && !win.TranDoApp.app.busy) $('#btn-advisor').click(); await settle(win); }
+  const keyLike = /\b(ui|help|tip|log|eff|mod|reason|posture|weather|unit|unitlc|tile|tilelc|f|s|g|feat|rule|dh|cd|level|note|thatke|gamenote)\.[a-z_]+/;
+  for (const l of win.I18N.LANGS) {
+    const sel = $('#lang-select');
+    sel.value = l.code; sel.dispatchEvent(new win.Event('change', { bubbles: true }));
+    assert.strictEqual(doc.documentElement.lang, l.code);
+    assert.strictEqual(doc.documentElement.dir, l.rtl ? 'rtl' : 'ltr');
+    for (const t of ['cach_choi', 'quan', 'tran_do', 'muu_ke', 'ai']) {
+      win.TranDoApp.openHelp(t);
+      const m = $('#help-body').textContent.match(keyLike);
+      assert.ok(!m, `${l.code}/${t}: lộ khóa ${m && m[0]}`);
+    }
+    $('#help-close').click();
+    const body = doc.body.textContent;
+    const m = body.match(keyLike);
+    assert.ok(!m, `${l.code}: lộ khóa ${m && m[0]}`);
+    assert.ok($('#battle-log').children.length > 0);
+  }
+  win.TranDoApp.setLang('vi');
+  // jsdom mở tệp qua file:// nên không có localStorage; trên web thật lựa chọn được lưu lại.
+  if (win.localStorage) assert.strictEqual(win.localStorage.getItem('trando.ngon_ngu'), 'vi', 'nhớ ngôn ngữ đã chọn');
+
   // Trận tự chọn: bật sông, rừng rồi vào bày trận.
   $('[data-go="custom"]').click();
   const river = doc.querySelector('[data-k="battlefield.river"]');
