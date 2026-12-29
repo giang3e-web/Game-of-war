@@ -1,0 +1,12 @@
+{
+  "name": "tran-do",
+  "private": true,
+  "description": "Trò chơi chiến lược bày binh bố trận chạy trên trình duyệt",
+  "scripts": {
+    "test": "node --test",
+    "can-bang": "node tests/mo_phong_can_bang.js 40"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}

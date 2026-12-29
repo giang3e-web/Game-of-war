@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trận Đồ: trò chơi bày binh bố trận</title>
+  <meta name="description" content="Trò chơi chiến lược bày binh bố trận trên trình duyệt, đối thủ là AI binh pháp chấm điểm theo trọng số.">
+  <link rel="stylesheet" href="css/giao_dien.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <button class="link-btn brand" data-go="home" data-i18n="ui.app_title" data-i18n-aria="ui.home_aria">Trận Đồ</button>
+    <nav>
+      <button class="link-btn" data-help="cach_choi" data-i18n="ui.nav_howto">Cách chơi</button>
+      <button class="link-btn" data-help="tran_do" data-i18n="ui.nav_formations">Trận đồ</button>
+      <label class="lang-pick"><span class="sr-only" data-i18n="ui.lang_label">Ngôn ngữ</span>
+        <select id="lang-select" data-i18n-aria="ui.lang_label"></select></label>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Màn hình chính -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+        <h1 data-i18n="ui.app_title">Trận Đồ</h1>
+        <p class="lead" data-i18n="ui.home_lead"></p>
+        <div class="menu">
+          <button class="btn primary" data-go="levels" data-i18n="ui.home_campaign">Chơi chiến dịch</button>
+          <button class="btn" data-go="custom" data-i18n="ui.home_custom">Trận tự chọn</button>
+          <button class="btn" data-help="cach_choi" data-i18n="ui.home_guide">Hướng dẫn chơi</button>
+        </div>
+        <label class="difficulty"><span data-i18n="ui.difficulty_label">Độ khó của tướng địch</span>
+          <select id="difficulty">
+            <option value="de" data-i18n="ui.diff_de"></option>
+            <option value="thuong" selected data-i18n="ui.diff_thuong"></option>
+            <option value="kho" data-i18n="ui.diff_kho"></option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Chọn màn -->
+    <section id="levels" class="screen">
+      <h2 data-i18n="ui.levels_title">Chiến dịch</h2>
+      <p class="muted" data-i18n="ui.levels_note"></p>
+      <div id="level-list" class="cards"></div>
+    </section>
+
+    <!-- Trận tự chọn -->
+    <section id="custom" class="screen">
+      <h2 data-i18n="ui.custom_title">Trận tự chọn</h2>
+      <p class="muted" data-i18n="ui.custom_note"></p>
+      <form id="custom-form" class="custom-form"></form>
+      <div class="row-btns"><button class="btn primary" id="custom-start" data-i18n="ui.custom_start">Vào bày trận</button></div>
+    </section>
+
+    <!-- Bày trận -->
+    <section id="setup" class="screen">
+      <div class="layout">
+        <div class="board-col">
+          <h2 id="setup-title"></h2>
+          <p id="setup-brief" class="brief"></p>
+          <div class="board-wrap"><div id="setup-board" class="board"></div></div>
+          <div class="legend" id="setup-legend"></div>
+          <p class="hint" data-i18n="ui.setup_hint"></p>
+        </div>
+        <div class="side-col">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="t-mieu" data-i18n="ui.tab_mieu">1. Miếu toán</button>
+            <button class="tab" data-tab="t-tran" data-i18n="ui.tab_tran">2. Trận đồ</button>
+            <button class="tab" data-tab="t-muu" data-i18n="ui.tab_muu">3. Mưu kế</button>
+          </div>
+          <div id="t-mieu" class="tab-body active"></div>
+          <div id="t-tran" class="tab-body"></div>
+          <div id="t-muu" class="tab-body"></div>
+          <div class="row-btns sticky">
+            <button class="btn" data-go="levels" data-i18n="ui.btn_back">Quay lại</button>
+            <button class="btn primary" id="go-battle" data-i18n="ui.btn_go">Xuất quân</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chiến trường -->
+    <section id="battle" class="screen">
+      <div class="layout">
+        <div class="board-col">
+          <div class="hud">
+            <div class="hud-round"><span id="hud-round"></span><span id="hud-turn"></span></div>
+            <div class="hud-side own"><b data-i18n="ui.side_own">Ta</b><div class="bar"><i id="hud-own-troops"></i></div><div class="bar morale"><i id="hud-own-morale"></i></div><small id="hud-own-text"></small></div>
+            <div class="hud-side enemy"><b data-i18n="ui.side_enemy">Địch</b><div class="bar"><i id="hud-enemy-troops"></i></div><div class="bar morale"><i id="hud-enemy-morale"></i></div><small id="hud-enemy-text"></small></div>
+          </div>
+          <div class="board-wrap"><div id="battle-board" class="board"></div></div>
+          <div class="row-btns actions">
+            <button class="btn" id="btn-done-unit" data-i18n="ui.btn_unit_done">Đạo này đứng yên</button>
+            <button class="btn" id="btn-advisor" data-i18n="ui.btn_advisor">Quân sư đánh hộ lượt này</button>
+            <button class="btn primary" id="btn-end-turn" data-i18n="ui.btn_end_turn">Kết thúc lượt</button>
+          </div>
+          <div class="legend" id="battle-legend"></div>
+        </div>
+        <div class="side-col">
+          <div id="unit-info" class="panel"></div>
+          <div id="tutorial-tip" class="panel tip hidden"></div>
+          <div class="panel">
+            <h3 data-i18n="ui.log_title">Chiến báo</h3>
+            <ol id="battle-log" class="log"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hộp thoại kết quả -->
+  <div id="result" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-box">
+      <h2 id="result-title"></h2>
+      <div id="result-body"></div>
+      <div class="row-btns">
+        <button class="btn" id="result-menu" data-i18n="ui.btn_result_menu">Về danh sách màn</button>
+        <button class="btn" id="result-retry" data-i18n="ui.btn_retry">Đánh lại</button>
+        <button class="btn primary" id="result-next" data-i18n="ui.btn_next">Màn tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hướng dẫn -->
+  <div id="help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box wide">
+      <div class="help-head">
+        <h2 id="help-title" data-i18n="ui.help_title">Hướng dẫn</h2>
+        <button class="link-btn close" id="help-close" data-i18n="ui.btn_close">Đóng</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-help-tab="cach_choi" data-i18n="ui.htab_howto">Cách chơi</button>
+        <button class="tab" data-help-tab="quan" data-i18n="ui.htab_units">Quân và địa hình</button>
+        <button class="tab" data-help-tab="tran_do" data-i18n="ui.htab_formations">Trận đồ</button>
+        <button class="tab" data-help-tab="muu_ke" data-i18n="ui.htab_strats">Mưu kế</button>
+        <button class="tab" data-help-tab="ai" data-i18n="ui.htab_ai">AI tính thế nào</button>
+      </div>
+      <div id="help-body" class="help-body"></div>
+    </div>
+  </div>
+
+  <script src="js/du_lieu.js?v=4"></script>
+  <script src="js/dong_co.js?v=4"></script>
+  <script src="js/tro_choi.js?v=4"></script>
+  <script src="js/man_choi.js?v=4"></script>
+  <script src="i18n/vi.js?v=4"></script>
+  <script src="i18n/en.js?v=4"></script>
+  <script src="i18n/zh.js?v=4"></script>
+  <script src="i18n/ko.js?v=4"></script>
+  <script src="i18n/ja.js?v=4"></script>
+  <script src="i18n/ru.js?v=4"></script>
+  <script src="i18n/ar.js?v=4"></script>
+  <script src="i18n/fr.js?v=4"></script>
+  <script src="js/ngon_ngu.js?v=4"></script>
+  <script src="js/hinh_ve.js?v=4"></script>
+  <script src="js/giao_dien.js?v=4"></script>
+</body>
+</html>
