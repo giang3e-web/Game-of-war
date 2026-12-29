@@ -1,0 +1,16 @@
+{
+  "title": "Mã Lăng: Tôn Tẫn giảm bếp dụ Bàng Quyên",
+  "note": "Số liệu chỉ mang tính minh họa.",
+  "historical": {"formation": "mai_phuc", "stratagem": "giam_bep"},
+  "situation": {
+    "own": {"name": "Quân Tề", "troops": 50000, "training": 0.7, "morale": 0.7,
+            "discipline": 0.85, "general": 0.95, "unity": 0.7, "supply": 0.6, "intel": 0.8,
+            "cavalry": 0.15, "archers": 0.5, "terrain_familiarity": 0.6, "rewards_fair": 0.7},
+    "enemy": {"name": "Quân Ngụy", "troops": 60000, "training": 0.75, "morale": 0.75,
+              "discipline": 0.7, "general": 0.6, "unity": 0.6, "supply": 0.5, "intel": 0.35,
+              "cavalry": 0.2, "archers": 0.3, "terrain_familiarity": 0.5, "rewards_fair": 0.6,
+              "formation": "truong_xa", "arrogant": true, "wants_quick_victory": true},
+    "battlefield": {"terrain": "ai", "ground": "giao", "weather": "quang", "forest": true, "night": true},
+    "defending_homeland": false, "popular_support": 0.5
+  }
+}

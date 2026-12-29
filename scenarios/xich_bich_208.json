@@ -1,0 +1,17 @@
+{
+  "title": "Xích Bích 208: liên quân Tôn Lưu đốt thuyền Tào Tháo",
+  "note": "Số liệu chỉ mang tính minh họa.",
+  "historical": {"formation": "phong_tuyen_song", "stratagem": "hoa_cong"},
+  "situation": {
+    "own": {"name": "Liên quân Tôn Lưu", "troops": 50000, "training": 0.75, "morale": 0.75,
+            "discipline": 0.75, "general": 0.9, "unity": 0.75, "supply": 0.65, "intel": 0.8,
+            "cavalry": 0.05, "archers": 0.4, "navy": 0.85, "terrain_familiarity": 0.85, "rewards_fair": 0.7},
+    "enemy": {"name": "Quân Tào", "troops": 150000, "training": 0.6, "morale": 0.5,
+              "discipline": 0.6, "general": 0.8, "unity": 0.5, "supply": 0.4, "intel": 0.45,
+              "cavalry": 0.3, "archers": 0.3, "navy": 0.4, "terrain_familiarity": 0.2,
+              "rewards_fair": 0.6, "formation": "phuong_tran", "far_from_base": true,
+              "camps_concentrated": true, "arrogant": true},
+    "battlefield": {"terrain": "vien", "ground": "tan", "weather": "gio_lon", "river": true},
+    "defending_homeland": true, "popular_support": 0.7, "enemy_unaccustomed_climate": true
+  }
+}
