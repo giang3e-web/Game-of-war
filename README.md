@@ -18,6 +18,9 @@ cần máy chủ. Bạn chọn thế đất, bày trận, dùng mưu, rồi đ�
 - Quân sư khuyên bạn và tướng địch quyết định đều dùng cùng một bộ chấm điểm theo trọng số, viết lại
   bằng JavaScript từ bộ AI Python ở kho Art-of-war, có kiểm thử bảo đảm kết quả khớp nhau.
 - 3 độ khó; nút "Quân sư đánh hộ lượt này" để xem AI tính nước đi.
+- Hình quân tự vẽ (bộ binh cầm giáo, cung nỏ, kỵ binh cưỡi ngựa, tướng cầm cờ) và địa hình có hình cây, đồi, núi, sông.
+- Giao diện 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Nga, Ả Rập (viết từ phải sang trái), Pháp. Các bản dịch do máy
+  viết, nên nhờ người bản ngữ đọc lại.
 
 ## Cấu trúc
 
@@ -30,6 +33,9 @@ web/                  Trang web tĩnh (đưa lên GitHub Pages)
   js/tro_choi.js      Luật chơi và AI điều quân
   js/man_choi.js      Các màn chơi
   js/giao_dien.js     Giao diện
+  js/hinh_ve.js       Hình SVG của quân và doanh trại
+  js/ngon_ngu.js      Chọn ngôn ngữ, tra chữ theo khóa
+  i18n/               Chữ giao diện của 8 ngôn ngữ (vi.js là gốc)
   tran_do/            Sơ đồ 13 trận đồ
 docs/HUONG_DAN_CHOI.md
 tools/lay_du_lieu.py  Lấy lại kho tri thức từ kho Art-of-war

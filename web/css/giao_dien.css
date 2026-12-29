@@ -81,11 +81,11 @@ main { max-width: 1180px; margin: 0 auto; padding: 12px; }
 .unit.own .tok { background: linear-gradient(160deg, #4f8fd6, #22578f); }
 .unit.enemy .tok { background: linear-gradient(160deg, #d9574a, #8e231a); border-color: #5c140e; border-radius: 50%; }
 .unit.tuong .tok { border-color: #f3c74b; box-shadow: 0 0 0 1px #6b4a0e, 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.35); }
-.unit .icon { width: 92%; height: 92%; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25)); }
+.unit .icon { width: 96%; height: 96%; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25)); }
 .unit.unknown .tok { background: linear-gradient(160deg, #8d8072, #5c5247); border-color: #3d352d; color: #fff; font-weight: bold;
   font-size: clamp(12px, 3vw, 20px); }
-.unit .n { position: absolute; right: -3px; bottom: -4px; font-size: clamp(8px, 1.5vw, 11px); font-weight: bold; line-height: 1;
-  color: #fff; background: rgba(20,16,10,0.82); padding: 1px 3px; border-radius: 4px; }
+.unit .n { position: absolute; right: -7px; bottom: -6px; font-size: clamp(7px, 1.05vw, 9.5px); font-weight: bold; line-height: 1.1;
+  color: #fff; background: rgba(20,16,10,0.78); padding: 0 2px; border-radius: 3px; letter-spacing: -0.2px; white-space: nowrap; }
 .unit.can-act .tok { outline: 2px solid rgba(255,255,255,0.9); outline-offset: 1px; }
 .unit.done .tok { filter: grayscale(0.75) brightness(0.8); }
 .unit.hidden-own .tok { opacity: 0.6; border-style: dashed; }
@@ -97,7 +97,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 12px; }
 .unit .bars i { display: block; height: 100%; }
 .unit .bars .hp.l3 i { background: #43c66b; } .unit .bars .hp.l2 i { background: #f0b429; } .unit .bars .hp.l1 i { background: #ef5a42; }
 .unit .bars .mo i { background: #ffd24a; }
-@media (max-width: 480px) { .unit .n { display: none; } .unit .tok { border-width: 1.5px; } }
+@media (max-width: 640px) { .unit .n { display: none; } .unit .tok { border-width: 1.5px; } }
 .float { position: absolute; z-index: 5; font-weight: bold; font-size: 0.85rem; color: #fff; background: rgba(150,20,10,0.88);
   padding: 1px 5px; border-radius: 5px; pointer-events: none; animation: rise 1.1s ease-out forwards; white-space: nowrap; }
 @keyframes rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }

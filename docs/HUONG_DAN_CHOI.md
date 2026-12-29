@@ -9,6 +9,13 @@ bạn dùng chung một bộ chấm điểm theo trọng số, lấy từ bộ A
   [Art-of-war/docs/HUONG_DAN_TRAN_DO.md](https://github.com/giang3e-web/Art-of-war/blob/main/docs/HUONG_DAN_TRAN_DO.md).
 - Trong trò chơi, mục **Trận đồ** ở góc trên có sơ đồ và ghi chú của cả 13 trận.
 
+## Ngôn ngữ
+
+Ô chọn ở góc trên bên phải đổi giao diện sang Tiếng Việt, English, 中文, 한국어, 日本語, Русский,
+العربية hoặc Français. Trò chơi nhớ lựa chọn cho lần sau. Tiếng Ả Rập hiển thị từ phải sang trái,
+riêng bàn cờ giữ nguyên chiều. Các bản dịch do máy viết, nên nhờ người bản ngữ đọc lại; tài liệu
+hướng dẫn này chỉ có tiếng Việt.
+
 ## Một trận đánh gồm bốn bước
 
 ### 1. Miếu toán
@@ -60,15 +67,17 @@ Hai bên đi luân phiên, tối đa 18 lượt. Trong lượt của mình, mỗ
 
 ## Quân
 
-| Kí hiệu | Loại quân | Đi | Tầm đánh | Ghi chú |
+| Hình | Loại quân | Đi | Tầm đánh | Ghi chú |
 |---|---|---|---|---|
-| B | Bộ binh | 3 ô | 1 | Nòng cốt, làm tường chắn. |
-| C | Cung nỏ | 3 ô | 3 | Bắn không bị đánh trả. Trên đồi bắn xa 4 ô; mưa, sương mù, đêm thì kém đi 1 ô. Bắn vào quân trong rừng, trên đồi thì yếu hơn. |
-| K | Kỵ binh | 5 ô | 1 | Xông vào cung nỏ rất mạnh. Đánh kém trong rừng, đầm lầy. Gặp bộ binh của phương trận thì bị hàng giáo chặn. |
-| T | Tướng và thân binh | 3 ô | 1 | Quân trong vòng 2 ô quanh tướng đánh mạnh hơn và hồi sĩ khí. Mất tướng thì toàn quân dao động mạnh. |
+| Người cầm giáo và khiên | Bộ binh | 3 ô | 1 | Nòng cốt, làm tường chắn. |
+| Người giương cung | Cung nỏ | 3 ô | 3 | Bắn không bị đánh trả. Trên đồi bắn xa 4 ô; mưa, sương mù, đêm thì kém đi 1 ô. Bắn vào quân trong rừng, trên đồi thì yếu hơn. |
+| Người cưỡi ngựa cầm thương | Kỵ binh | 5 ô | 1 | Xông vào cung nỏ rất mạnh. Đánh kém trong rừng, đầm lầy. Gặp bộ binh của phương trận thì bị hàng giáo chặn. |
+| Người mặc giáp vàng cầm cờ | Tướng và thân binh | 3 ô | 1 | Quân trong vòng 2 ô quanh tướng đánh mạnh hơn và hồi sĩ khí. Mất tướng thì toàn quân dao động mạnh. |
 
 Mỗi bên có từ 5 đến 11 đạo; bên đông nhất có 11 đạo, các đạo của hai bên to gần bằng nhau. Tỉ lệ kỵ
-binh, cung nỏ lấy theo chỉ số của mỗi bên. Vòng trên đầu quân là sĩ khí, vạch dưới là quân số còn lại.
+binh, cung nỏ lấy theo chỉ số của mỗi bên. Quân ta là ô vuông xanh, quân địch là ô tròn đỏ. Dưới mỗi đạo có hai
+vạch: vạch trên là quân số còn lại (xanh, vàng rồi đỏ khi hao dần), vạch dưới là sĩ khí. Trên máy tính, góc mỗi
+đạo còn ghi số quân.
 
 ## Địa hình
 
@@ -81,7 +90,7 @@ binh, cung nỏ lấy theo chỉ số của mỗi bên. Vòng trên đầu quân
 | Bến lội | 2 | Chỗ duy nhất qua được sông. Đứng giữa bến rất dễ bị đánh. |
 | Sông, núi | không qua được | |
 
-**Doanh trại** (ô cờ ⚑ ở giữa hàng cuối mỗi bên): chiếm được trại đối phương thì toàn quân bên ấy
+**Doanh trại** (hình lều cắm cờ ở giữa hàng cuối mỗi bên): chiếm được trại đối phương thì toàn quân bên ấy
 mất 20 sĩ khí, nếu căn cứ của họ bỏ trống thì mất 35. Bên chiếm được thêm 10 sĩ khí.
 
 ## Những luật làm nên chiến thuật

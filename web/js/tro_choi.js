@@ -308,7 +308,8 @@
     state.enemy.formation = pick.id;
     state.enemy.posture = stance.posture;
     state.enemy.formationReasons = BP.topReasons(pick, 3, true);
-    var st = BP.scoreStratagems(v);
+    // Trận địa cọc cần bên giữ đất, thông thuộc lòng sông: tướng địch xâm lược không dùng được.
+    var st = BP.scoreStratagems(v).filter(function (r) { return r.id !== 'coc_bach_dang' || v.defending_homeland; });
     state.enemy.stratagem = (st.length && st[0].score > 0 && !(state.difficulty === 'de' && state.rand() < 0.5)) ? st[0].id : null;
     deploy(state, 'enemy');
   }
