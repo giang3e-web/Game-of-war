@@ -7,3 +7,4 @@ dist/
 .venv/
 venv/
 trong_so*.json
+node_modules/
